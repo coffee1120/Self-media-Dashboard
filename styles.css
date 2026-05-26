@@ -1,8 +1,524 @@
-/*
+/**
+ * Self-media Dashboard - 样式
+ */
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+/* ===== Dashboard 容器 ===== */
+.smd-dashboard-container {
+	padding: 20px;
+	height: 100%;
+	overflow-y: auto;
+}
 
-If your plugin does not need CSS, delete this file.
+.smd-dashboard-wrapper {
+	max-width: 1200px;
+	margin: 0 auto;
+}
 
-*/
+.smd-dashboard-header {
+	margin-bottom: 20px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.smd-dashboard-title {
+	margin: 0;
+	font-size: 1.5em;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+/* ===== 拖拽布局 ===== */
+.smd-layout-container {
+	min-height: 300px;
+}
+
+/* 模块卡片 */
+.smd-module-card {
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 10px;
+	overflow: hidden;
+	transition: box-shadow 0.2s;
+}
+
+.smd-module-card:hover {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.smd-module-dragging {
+	opacity: 0.5;
+}
+
+.smd-module-drop-target {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+/* 模块标题栏 */
+.smd-module-header {
+	display: flex;
+	align-items: center;
+	padding: 10px 14px;
+	background: var(--background-secondary);
+	border-bottom: 1px solid var(--background-modifier-border);
+	cursor: grab;
+	user-select: none;
+}
+
+.smd-module-header:active {
+	cursor: grabbing;
+}
+
+.smd-module-icon {
+	font-size: 1em;
+	margin-right: 8px;
+	color: var(--text-muted);
+}
+
+.smd-module-title {
+	font-weight: 600;
+	font-size: 0.95em;
+	color: var(--text-normal);
+	flex: 1;
+}
+
+.smd-module-actions {
+	display: flex;
+	gap: 4px;
+}
+
+.smd-module-btn {
+	background: none;
+	border: none;
+	cursor: pointer;
+	color: var(--text-muted);
+	font-size: 1em;
+	padding: 2px 6px;
+	border-radius: 4px;
+}
+
+.smd-module-btn:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+.smd-module-body {
+	padding: 14px;
+}
+
+/* 模块占位符 */
+.smd-module-placeholder {
+	color: var(--text-muted);
+	font-style: italic;
+	text-align: center;
+	padding: 20px 0;
+	font-size: 0.9em;
+}
+
+/* ===== 创作流水线 ===== */
+.smd-pipeline {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.smd-pipeline-stage {
+	flex: 1;
+	text-align: center;
+	padding: 10px 8px;
+	background: var(--background-primary-alt);
+	border-radius: 8px;
+	border: 1px solid var(--background-modifier-border);
+}
+
+.smd-pipeline-count {
+	font-size: 1.6em;
+	font-weight: 700;
+	color: var(--interactive-accent);
+	line-height: 1.2;
+}
+
+.smd-pipeline-label {
+	font-size: 0.8em;
+	color: var(--text-muted);
+	margin-top: 2px;
+}
+
+/* ===== 模块内数据看板统计 ===== */
+.smd-module-stats {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.smd-mini-stat {
+	padding: 10px 8px;
+	background: var(--background-primary-alt);
+	border-radius: 8px;
+	text-align: center;
+	border: 1px solid var(--background-modifier-border);
+}
+
+.smd-mini-stat-value {
+	font-size: 1.4em;
+	font-weight: 700;
+	color: var(--interactive-accent);
+	line-height: 1.2;
+}
+
+.smd-mini-stat-label {
+	font-size: 0.75em;
+	color: var(--text-muted);
+	margin-top: 2px;
+}
+
+/* ===== 模块内列表 ===== */
+.smd-module-list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.smd-list-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px;
+	border-radius: 6px;
+	font-size: 0.9em;
+}
+
+.smd-list-item-compact {
+	font-size: 0.85em;
+}
+
+.smd-list-item:nth-child(odd) {
+	background: var(--background-primary-alt);
+}
+
+.smd-list-link {
+	color: var(--text-accent);
+	cursor: pointer;
+	text-decoration: none;
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.smd-list-link:hover {
+	text-decoration: underline;
+}
+
+.smd-list-meta {
+	color: var(--text-muted);
+	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+.smd-list-stat {
+	color: var(--text-muted);
+	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+/* ===== 选题看板 ===== */
+.smd-topic-board {
+	display: flex;
+	gap: 8px;
+	min-height: 120px;
+}
+
+.smd-topic-column {
+	flex: 1;
+	min-width: 0;
+	background: var(--background-secondary);
+	border-radius: 8px;
+	padding: 8px;
+}
+
+.smd-topic-column-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 4px 8px 8px;
+	border-bottom: 2px solid var(--background-modifier-border);
+	margin-bottom: 8px;
+}
+
+.smd-topic-column-title {
+	font-weight: 600;
+	font-size: 0.85em;
+	color: var(--text-normal);
+}
+
+.smd-topic-column-count {
+	font-size: 0.8em;
+	color: var(--text-muted);
+	background: var(--background-primary-alt);
+	padding: 1px 8px;
+	border-radius: 10px;
+}
+
+.smd-topic-column-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.smd-topic-card {
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	padding: 8px 10px;
+	font-size: 0.85em;
+}
+
+.smd-topic-card-high {
+	border-left: 3px solid var(--color-orange);
+}
+
+.smd-topic-card-title {
+	font-weight: 500;
+	color: var(--text-normal);
+	margin-bottom: 4px;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.smd-topic-card-meta {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.9em;
+}
+
+.smd-topic-card-stars {
+	color: var(--color-orange);
+}
+
+.smd-topic-card-link {
+	color: var(--text-muted);
+	cursor: pointer;
+	font-size: 0.9em;
+}
+
+.smd-topic-card-link:hover {
+	color: var(--text-accent);
+}
+
+.smd-topic-empty {
+	color: var(--text-faint);
+	font-size: 0.8em;
+	text-align: center;
+	padding: 12px 0;
+}
+
+/* ===== 趋势图 ===== */
+.smd-trend-chart {
+	display: block;
+	margin: 0 auto;
+	max-width: 100%;
+}
+
+/* ===== 文章排行 ===== */
+.smd-ranking-list {
+	margin: 0;
+	padding-left: 20px;
+}
+
+.smd-ranking-item {
+	padding: 4px 6px;
+	font-size: 0.9em;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.smd-ranking-item:nth-child(1) { font-weight: 600; }
+
+.smd-ranking-link {
+	color: var(--text-accent);
+	cursor: pointer;
+	text-decoration: none;
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.smd-ranking-link:hover {
+	text-decoration: underline;
+}
+
+.smd-ranking-stat {
+	color: var(--text-muted);
+	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+/* ===== 目标达成 ===== */
+.smd-goal-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 0;
+	font-size: 0.85em;
+}
+
+.smd-goal-label {
+	min-width: 60px;
+	color: var(--text-normal);
+	font-weight: 500;
+}
+
+.smd-goal-bar-wrap {
+	flex: 1;
+	height: 8px;
+	background: var(--background-modifier-border);
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.smd-goal-bar {
+	height: 100%;
+	background: var(--interactive-accent);
+	border-radius: 4px;
+	transition: width 0.3s;
+}
+
+.smd-goal-value {
+	min-width: 80px;
+	text-align: right;
+	color: var(--text-muted);
+	font-size: 0.9em;
+}
+
+/* ===== 复盘模块 ===== */
+.smd-review-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.smd-review-generate-btn {
+	width: 100%;
+	padding: 10px;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border: none;
+	border-radius: 8px;
+	font-size: 0.9em;
+	cursor: pointer;
+	font-weight: 500;
+}
+
+.smd-review-generate-btn:hover {
+	opacity: 0.9;
+}
+
+/* ===== 知识库模块 ===== */
+.smd-knowledge-new-btn {
+	width: 100%;
+	padding: 8px;
+	margin-top: 12px;
+	background: var(--background-secondary);
+	color: var(--text-normal);
+	border: 1px dashed var(--background-modifier-border);
+	border-radius: 8px;
+	font-size: 0.85em;
+	cursor: pointer;
+}
+
+.smd-knowledge-new-btn:hover {
+	background: var(--background-modifier-hover);
+	border-color: var(--interactive-accent);
+}
+
+/* ===== 错误提示 ===== */
+.smd-dashboard-error {
+	padding: 20px;
+	color: var(--text-error);
+	text-align: center;
+	background: var(--background-secondary);
+	border-radius: 8px;
+}
+
+/* ===== 设置页提示 ===== */
+.smd-settings-hint {
+	color: var(--text-muted);
+	font-size: 0.85em;
+	padding: 12px 0;
+	line-height: 1.6;
+}
+
+.smd-settings-hint code {
+	font-size: 0.95em;
+	background: var(--background-secondary);
+	padding: 1px 4px;
+	border-radius: 3px;
+}
+
+.smd-settings-hint b {
+	color: var(--text-normal);
+}
+
+/* ===== 移动端响应式 ===== */
+@media (max-width: 768px) {
+	.smd-dashboard-container {
+		padding: 12px;
+	}
+
+	.smd-layout {
+		grid-template-columns: 1fr !important;
+	}
+
+	.smd-module-stats {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.smd-review-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.smd-topic-board {
+		flex-direction: column;
+	}
+
+	.smd-topic-card-title {
+		-webkit-line-clamp: 3;
+	}
+
+	.smd-pipeline {
+		flex-wrap: wrap;
+	}
+
+	.smd-pipeline-stage {
+		min-width: calc(50% - 4px);
+	}
+}
+
+@media (max-width: 480px) {
+	.smd-module-stats {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.smd-review-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.smd-article-item,
+	.smd-list-item {
+		flex-wrap: wrap;
+	}
+
+	.smd-article-meta,
+	.smd-list-meta {
+		width: 100%;
+		font-size: 0.8em;
+	}
+}

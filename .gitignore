@@ -18,5 +18,13 @@ main.js
 # obsidian
 data.json
 
+# build artifacts
+dist/
+*.zip
+
+# AI agent
+.opencode/
+AGENTS.md
+
 # Exclude macOS Finder (System Explorer) View States
 .DS_Store
